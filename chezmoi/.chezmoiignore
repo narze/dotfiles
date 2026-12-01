@@ -17,17 +17,11 @@ fishd.*
 .hammerspoon
 .mackup
 .mackup.cfg
-.skhdrc
 .skhdrc_yabai
 .yabai*
 obsidian
 .config/mise/conf.d/bootstrap-darwin.toml
 Library
-{{ end }}
-
-{{/* Windows-only tiling WM config. */}}
-{{ if ne .chezmoi.os "windows" }}
-.config/komorebi
 {{ end }}
 
 {{ if ne .chezmoi.os "linux" }}
