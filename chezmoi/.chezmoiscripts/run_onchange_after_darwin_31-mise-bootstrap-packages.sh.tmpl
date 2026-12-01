@@ -28,9 +28,10 @@ MISE="$(command -v mise || echo "$HOME/.local/bin/mise")"
 echo "Start services..."
 brew services restart goku
 
-if command -v skhd &> /dev/null; then
-  skhd --install-service
-  skhd --start-service
-fi
+# skhd is disabled: its Option hotkey tap kept OmniWM Option shortcuts from working.
+# if command -v skhd &> /dev/null; then
+#   skhd --install-service
+#   skhd --start-service
+# fi
 
 {{ end -}}
