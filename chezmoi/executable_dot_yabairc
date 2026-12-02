@@ -71,9 +71,9 @@ yabai -m signal --add event=application_terminated action="yabai -m window mouse
 
 # yabai -m signal --add event=window_created action="~/.yabai_axunknown_float"
 
-# Sketchybar signals
-yabai -m signal --add event=window_created action="sketchybar -m --trigger window_change &> /dev/null"
-yabai -m signal --add event=window_destroyed action="sketchybar -m --trigger window_change &> /dev/null"
+# Sketchybar signals (disabled)
+# yabai -m signal --add event=window_created action="sketchybar -m --trigger window_change &> /dev/null"
+# yabai -m signal --add event=window_destroyed action="sketchybar -m --trigger window_change &> /dev/null"
 
 # sh ~/.yabai_rules
 
