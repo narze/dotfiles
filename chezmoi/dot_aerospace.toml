@@ -24,21 +24,21 @@ after-startup-command = [
   # so it won't be run twice on AeroSpace restart
   'exec-and-forget borders active_color=0xffe1e3e4 inactive_color=0xff494d64 width=4.0',
 
-  # Sketchybar
-  "exec-and-forget sketchybar",
+  # Sketchybar is disabled
+  # "exec-and-forget sketchybar",
 ]
 
-# Notify Sketchybar about workspace change
-exec-on-workspace-change = ['/bin/bash', '-c',
-  'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE'
-]
+# Sketchybar is disabled
+# exec-on-workspace-change = ['/bin/bash', '-c',
+#   'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE'
+# ]
 
 [gaps]
 inner.horizontal = 12
 inner.vertical =   12
 outer.left =       12
 outer.bottom =     12
-outer.top =        40 # Sketchybar height
+outer.top =        12 # Was 40 for Sketchybar height
 outer.right =      12
 
 [mode.main.binding]
