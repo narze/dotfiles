@@ -1,0 +1,18 @@
+{
+  "layer" : {
+    "bindings" : [
+      {
+        "action" : "pane.new_floating",
+        "keys" : [
+          "ctrl+cmd+t"
+        ],
+        "source" : "settings"
+      }
+    ],
+    "name" : "settings"
+  },
+  "migrations" : [
+    "bracket-characters"
+  ],
+  "version" : 1
+}
