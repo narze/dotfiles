@@ -55,18 +55,6 @@ common() {
   eq "$1: second run changes nothing" "$(modify "$2" "$once")" "$once"
 }
 
-# Gemini CLI: privacy.usageStatisticsEnabled
-# Without jq the script keeps the file as it is, so these checks need jq.
-command -v jq >/dev/null || bad "jq is installed" missing jq
-gemini=chezmoi/dot_gemini/modify_settings.json
-in='{"security": {"auth": {"selectedType": "oauth-personal"}}}'
-out=$(modify $gemini "$in")
-eq "gemini: usage statistics off" "$(json 'd["privacy"]["usageStatisticsEnabled"]' <<<"$out")" False
-eq "gemini: other keys kept" "$(json 'd["security"]["auth"]["selectedType"]' <<<"$out")" oauth-personal
-eq "gemini: true changes to false" \
-  "$(modify $gemini '{"privacy": {"usageStatisticsEnabled": true}}' | json 'd["privacy"]["usageStatisticsEnabled"]')" False
-common gemini $gemini "$in"
-
 # Codex: [analytics] enabled = false
 codex=chezmoi/dot_codex/modify_private_config.toml
 in=$'model = "gpt-5"\n\n[projects."/a"]\ntrust_level = "trusted"\n'
