@@ -125,16 +125,6 @@
       "sourceUrl": "https://github.com/t3dotgg/tstack.git",
       "updatedAt": "2026-12-12T04:34:34.278Z"
     },
-    "caveman": {
-      "installedAt": "2026-05-08T13:59:01.785Z",
-      "pluginName": "mattpocock-skills",
-      "skillFolderHash": "17972a1bdbf5909b9dbdc435ad348f0bf45f8664",
-      "skillPath": "skills/productivity/caveman/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-05-26T15:44:41.781Z"
-    },
     "code-review": {
       "commit": "f72828b1963140a33111a18bb3c4c64ebac305bc",
       "installedAt": "2026-07-02T00:50:06.361Z",
