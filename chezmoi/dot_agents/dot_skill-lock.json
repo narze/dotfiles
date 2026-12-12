@@ -29,15 +29,6 @@
       "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
       "updatedAt": "2026-11-27T17:24:33.669Z"
     },
-    "artai": {
-      "installedAt": "2026-07-11T15:23:08.282Z",
-      "skillFolderHash": "f0abfafc42ac7cdd457fe772642492405e43e480",
-      "skillPath": "skills/artai/SKILL.md",
-      "source": "skill-tissue/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/skill-tissue/skills.git",
-      "updatedAt": "2026-07-11T15:23:08.282Z"
-    },
     "ask-matt": {
       "commit": "f72828b1963140a33111a18bb3c4c64ebac305bc",
       "installedAt": "2026-06-20T07:08:25.482Z",
@@ -48,15 +39,6 @@
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "updatedAt": "2026-12-06T08:40:45.675Z"
     },
-    "backseat": {
-      "installedAt": "2026-05-23T14:57:25.370Z",
-      "skillFolderHash": "61321854adfa731157e281e3e178fb8f599c8c2f",
-      "skillPath": "skills/backseat/SKILL.md",
-      "source": "skill-tissue/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/skill-tissue/skills.git",
-      "updatedAt": "2026-05-26T15:45:58.221Z"
-    },
     "caveman": {
       "installedAt": "2026-05-08T13:59:01.785Z",
       "pluginName": "mattpocock-skills",
@@ -66,34 +48,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "updatedAt": "2026-05-26T15:44:41.781Z"
-    },
-    "caveman-commit": {
-      "installedAt": "2026-05-08T13:59:01.785Z",
-      "skillFolderHash": "7b600195c1d3cdd277dc608c56384c86afb7ec11",
-      "skillPath": "skills/caveman-commit/SKILL.md",
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
-      "updatedAt": "2026-09-02T15:42:42.355Z"
-    },
-    "caveman-review": {
-      "installedAt": "2026-05-08T13:59:01.785Z",
-      "skillFolderHash": "515d07fbd383fb9a15ad94647d133f681dc56197",
-      "skillPath": "skills/caveman-review/SKILL.md",
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
-      "updatedAt": "2026-09-02T15:42:37.900Z"
-    },
-    "caveman-stats": {
-      "commit": "e74a11ccdb38b98d15c9f9545787c907dd15f0ab",
-      "installedAt": "2026-05-08T13:59:01.783Z",
-      "skillFolderHash": "95e2371a57cda91058f4a611b8082ea0d0e16683",
-      "skillPath": "skills/caveman-stats/SKILL.md",
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
-      "updatedAt": "2026-11-27T17:24:27.815Z"
     },
     "code-review": {
       "commit": "f72828b1963140a33111a18bb3c4c64ebac305bc",
@@ -152,15 +106,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "updatedAt": "2026-12-06T08:40:45.757Z"
-    },
-    "find-skills": {
-      "installedAt": "2026-05-08T13:59:10.408Z",
-      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
-      "skillPath": "skills/find-skills/SKILL.md",
-      "source": "vercel-labs/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/skills.git",
-      "updatedAt": "2026-07-12T08:00:17.367Z"
     },
     "grill-me": {
       "installedAt": "2026-05-10T08:45:50.020Z",
@@ -222,33 +167,6 @@
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "updatedAt": "2026-12-06T08:40:45.334Z"
     },
-    "kode-thai": {
-      "installedAt": "2026-05-10T07:36:04.096Z",
-      "skillFolderHash": "152722c432ac7c1746be9e2fad0f060e9db061be",
-      "skillPath": "skills/kode-thai/SKILL.md",
-      "source": "chakrit/kien-thai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/chakrit/kien-thai.git",
-      "updatedAt": "2026-07-12T08:00:22.471Z"
-    },
-    "lavish": {
-      "installedAt": "2026-08-22T08:53:19.014Z",
-      "skillFolderHash": "680ba3c9c9480ae13b515ccf0ad2837957ba10e8",
-      "skillPath": "skills/lavish/SKILL.md",
-      "source": "kunchenguid/lavish-axi",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/kunchenguid/lavish-axi.git",
-      "updatedAt": "2026-10-06T11:53:33.341Z"
-    },
-    "learning-opportunities": {
-      "installedAt": "2026-05-26T18:39:37.662Z",
-      "skillFolderHash": "82786af7fea058228ded024d9ed997279fdfdb0a",
-      "skillPath": "learning-opportunities/skills/learning-opportunities/SKILL.md",
-      "source": "DrCatHicks/learning-opportunities",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/DrCatHicks/learning-opportunities.git",
-      "updatedAt": "2026-05-26T18:39:37.662Z"
-    },
     "loop-me": {
       "installedAt": "2026-07-02T00:50:06.368Z",
       "skillFolderHash": "a0dfdc3562686d920900973b50289b36e2f7eafe",
@@ -267,35 +185,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/thananon/9arm-skills.git",
       "updatedAt": "2026-06-22T15:13:42.017Z"
-    },
-    "orca-cli": {
-      "commit": "3ef1e1d63a7607cb1fb24d101c3aaf195d271d81",
-      "installedAt": "2026-05-30T08:02:38.459Z",
-      "skillFolderHash": "0e83dcfe16956ee7bb3a0ce1ae7cb515ffdacd1c",
-      "skillPath": "skills/orca-cli/SKILL.md",
-      "source": "stablyai/orca",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/stablyai/orca.git",
-      "updatedAt": "2026-12-06T08:40:48.521Z"
-    },
-    "orchestration": {
-      "commit": "3ef1e1d63a7607cb1fb24d101c3aaf195d271d81",
-      "installedAt": "2026-05-30T08:02:38.460Z",
-      "skillFolderHash": "b0a81132a0324d4a2d5e8916aedf35ee450a96ae",
-      "skillPath": "skills/orchestration/SKILL.md",
-      "source": "stablyai/orca",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/stablyai/orca.git",
-      "updatedAt": "2026-12-06T08:40:50.671Z"
-    },
-    "orient": {
-      "installedAt": "2026-05-26T18:39:37.664Z",
-      "skillFolderHash": "a31aa9bdb56c534117ba8ae814f0bf0a9731eee4",
-      "skillPath": "orient/skills/orient/SKILL.md",
-      "source": "DrCatHicks/learning-opportunities",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/DrCatHicks/learning-opportunities.git",
-      "updatedAt": "2026-05-26T18:39:37.664Z"
     },
     "post-mortem": {
       "installedAt": "2026-05-23T14:13:17.797Z",
@@ -317,15 +206,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "updatedAt": "2026-12-06T08:40:45.430Z"
-    },
-    "remember": {
-      "installedAt": "2026-05-23T16:40:22.470Z",
-      "skillFolderHash": "3fb10db1ea66d87fb55d7ed47d479a4e8127ddb8",
-      "skillPath": "skills/remember/SKILL.md",
-      "source": "github/awesome-copilot",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/github/awesome-copilot.git",
-      "updatedAt": "2026-05-23T16:40:22.470Z"
     },
     "research": {
       "installedAt": "2026-07-03T15:15:02.783Z",
@@ -395,26 +275,6 @@
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "updatedAt": "2026-10-09T15:59:38.267Z"
     },
-    "to-issues": {
-      "installedAt": "2026-05-10T08:45:50.022Z",
-      "pluginName": "mattpocock-skills",
-      "skillFolderHash": "8d7393a4127ee678f4b99070f436a2a87014c6e7",
-      "skillPath": "skills/engineering/to-issues/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-07-04T07:40:34.908Z"
-    },
-    "to-prd": {
-      "installedAt": "2026-05-10T08:45:50.022Z",
-      "pluginName": "mattpocock-skills",
-      "skillFolderHash": "d74909eec8906ceb3341a9b30e2e51cdf62a67c7",
-      "skillPath": "skills/engineering/to-prd/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-07-04T07:40:34.908Z"
-    },
     "to-questionnaire": {
       "installedAt": "2026-08-25T15:44:14.086Z",
       "pluginName": "mattpocock-skills",
@@ -463,16 +323,6 @@
       "sourceUrl": "https://github.com/narze/skills.git",
       "updatedAt": "2026-11-10T09:20:12.811Z"
     },
-    "unslop": {
-      "commit": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
-      "installedAt": "2026-08-25T06:01:27.124Z",
-      "skillFolderHash": "3319d5baa095167501a128703a008446dd099d0c",
-      "skillPath": "pstack/skills/unslop/SKILL.md",
-      "source": "cursor/plugins",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/cursor/plugins.git",
-      "updatedAt": "2026-11-27T17:24:33.918Z"
-    },
     "wait-what": {
       "installedAt": "2026-08-25T15:44:14.087Z",
       "skillFolderHash": "c8b050e6b8c711be1a9008ceacb2126914f0763e",
@@ -501,16 +351,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "updatedAt": "2026-12-06T08:40:45.900Z"
-    },
-    "write-a-skill": {
-      "installedAt": "2026-05-10T08:45:50.023Z",
-      "pluginName": "mattpocock-skills",
-      "skillFolderHash": "2f252b35aa238879afc5a230ac30343708dee0b3",
-      "skillPath": "skills/productivity/write-a-skill/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-05-26T15:44:41.786Z"
     },
     "writing-for-agents": {
       "installedAt": "2026-08-25T15:44:14.088Z",
