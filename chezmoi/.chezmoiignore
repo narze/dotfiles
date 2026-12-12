@@ -1,5 +1,6 @@
 {{- $is_omarchy := default false (index . "is_omarchy") -}}
 */README.md
+!.agents/README.md
 fishd.*
 .config/fish/config.fish.backup
 .config/fish/fish_history
