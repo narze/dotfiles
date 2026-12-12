@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Build README.md from .skill-lock.json and the SKILL.md files next to it.
+
+Run after `skills add`, `skills update` or `skills remove`:
+  ~/.agents/update-readme
+  chezmoi re-add ~/.agents/.skill-lock.json ~/.agents/README.md
+Set AGENTS_DIR to use another directory.
+"""
+import json
+import os
+import re
+from collections import defaultdict
+
+MAX_DESC = 200
+
+
+def frontmatter_description(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+    except OSError:
+        return None
+    m = re.match(r"---\s*\n(.*?)\n---", text, re.S)
+    if not m:
+        return ""
+    lines = m.group(1).split("\n")
+    for i, line in enumerate(lines):
+        key = re.match(r"description:\s*(.*)$", line)
+        if not key:
+            continue
+        parts = [key.group(1)]
+        for nxt in lines[i + 1:]:
+            if nxt.startswith((" ", "\t")):
+                parts.append(nxt.strip())
+            else:
+                break
+        value = " ".join(p for p in parts if p).strip()
+        value = re.sub(r"^[>|][+-]?\s*", "", value)
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            quote, value = value[0], value[1:-1]
+            if quote == '"':
+                value = re.sub(r'\\(["\\])', r"\1", value)
+        return re.sub(r"\s+", " ", value).strip()
+    return ""
+
+
+def cell(text):
+    text = text.replace("|", "\\|")
+    if len(text) > MAX_DESC:
+        text = text[: MAX_DESC - 3].rstrip() + "..."
+    return text
+
+
+def main():
+    base = os.environ.get("AGENTS_DIR") or os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(base, ".skill-lock.json"), encoding="utf-8") as f:
+        skills = json.load(f)["skills"]
+
+    by_source = defaultdict(list)
+    for name, info in skills.items():
+        by_source[info["source"]].append(name)
+
+    out = [
+        "# Agent skills",
+        "",
+        f"{len(skills)} skills from {len(by_source)} sources, installed with the "
+        "[skills](https://skills.sh) CLI. Agents read them from `~/.agents/skills`.",
+        "",
+        "This file is generated from `.skill-lock.json`. Do not edit it by hand.",
+        "After you add, update or remove a skill, run:",
+        "",
+        "```sh",
+        "~/.agents/update-readme",
+        "chezmoi re-add ~/.agents/.skill-lock.json ~/.agents/README.md",
+        "```",
+    ]
+    for source in sorted(by_source):
+        out += [
+            "",
+            f"## [{source}](https://github.com/{source})",
+            "",
+            "| Skill | Description |",
+            "| --- | --- |",
+        ]
+        for name in sorted(by_source[source]):
+            desc = frontmatter_description(os.path.join(base, "skills", name, "SKILL.md"))
+            text = "_not installed_" if desc is None else cell(desc)
+            out.append(f"| `{name}` | {text} |")
+    with open(os.path.join(base, "README.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(out) + "\n")
+
+
+if __name__ == "__main__":
+    main()

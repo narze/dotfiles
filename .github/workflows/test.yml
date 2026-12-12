@@ -27,12 +27,13 @@ jobs:
           - os: ubuntu-latest
             tests: >-
               abbr.zsh agent-mise-shims.sh ai-aligned-zsh.sh
-              quickshell-runtime-cleanup.sh telemetry-off.sh zsh-aliases.sh zsh-options.sh
+              quickshell-runtime-cleanup.sh skills-readme.sh telemetry-off.sh zsh-aliases.sh
+              zsh-options.sh
           - os: macos-latest
             tests: >-
               abbr.zsh agent-mise-shims.sh ai-aligned-zsh.sh
-              mise-bootstrap-darwin.sh omniwm-settings.sh telemetry-off.sh zsh-aliases.sh
-              zsh-options.sh
+              mise-bootstrap-darwin.sh omniwm-settings.sh skills-readme.sh telemetry-off.sh
+              zsh-aliases.sh zsh-options.sh
     env:
       MISE_EXPERIMENTAL: "1"
       MISE_RUBY_COMPILE: "false"
