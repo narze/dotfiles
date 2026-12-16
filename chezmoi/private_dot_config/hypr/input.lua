@@ -45,6 +45,15 @@ hl.config({
   },
 })
 
+-- Sunshine/Moonlight remote keyboard: plain QWERTY. The remote device already
+-- sends the keys the user typed, so the Colemak-DH layout must not apply.
+hl.device({
+  name = "libvirtualhid-keyboard",
+  kb_layout = "us",
+  kb_variant = "",
+  kb_options = "",
+})
+
 -- App-specific touchpad scroll speeds.
 -- o.window("(Alacritty|kitty|foot)", { scroll_touchpad = 1.5 })
 -- o.window("com.mitchellh.ghostty", { scroll_touchpad = 0.2 })

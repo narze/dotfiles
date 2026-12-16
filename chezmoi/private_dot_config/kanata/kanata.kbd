@@ -43,6 +43,11 @@
   process-unmapped-keys no
   ;; Layer changes happen on every SuperDuper use; skip the journal noise.
   log-layer-changes no
+  ;; Sunshine/Moonlight input arrives on this virtual keyboard. Do not grab it,
+  ;; so remote keys are not remapped a second time.
+  linux-dev-names-exclude (
+    "libvirtualhid Keyboard"
+  )
 )
 
 ;; Window (ms) within which all chord participants must be pressed. A short
