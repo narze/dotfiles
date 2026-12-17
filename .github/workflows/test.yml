@@ -85,7 +85,7 @@ jobs:
       MISE_YES: "1"
       TESTS: >-
         abbr.zsh agent-mise-shims.sh ai-aligned-zsh.sh arch-managed.sh
-        quickshell-runtime-cleanup.sh telemetry-off.sh zsh-aliases.sh zsh-options.sh
+        kanata-remote.sh quickshell-runtime-cleanup.sh telemetry-off.sh zsh-aliases.sh zsh-options.sh
     steps:
       # Install git before checkout, so that checkout makes a real git clone.
       # telemetry-off.sh needs python3, jq and cmp (diffutils).

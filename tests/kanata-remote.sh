@@ -125,7 +125,7 @@ chmod +x "$tmp/stub/sudo" "$tmp/stub/kanata"
 STUB_ROOT="$tmp/root" HOME="$tmp/home" PATH="$tmp/stub:$PATH" bash "$setup" >/dev/null 2>&1
 unit=$tmp/root/etc/systemd/system/kanata-remote.service
 rule=$tmp/root/etc/polkit-1/rules.d/50-kanata-remote.rules
-check "unit runs kanata with the remote config" grep -q "^ExecStart=$(command -v kanata || echo /usr/bin/kanata) --cfg $tmp/home/.config/kanata/kanata-remote.kbd --no-wait" "$unit"
+check "unit runs kanata with the remote config" grep -q "^ExecStart=$tmp/stub/kanata --cfg $tmp/home/.config/kanata/kanata-remote.kbd --no-wait" "$unit"
 check "unit is not enabled at boot (Sunshine starts it)" bash -c "! grep -q '^\[Install\]' '$unit'"
 check "polkit rule allows this user to manage only kanata-remote" bash -c "grep -q 'kanata-remote.service' '$rule' && grep -q 'subject.user == \"$(id -un)\"' '$rule' && grep -q 'org.freedesktop.systemd1.manage-units' '$rule'"
 check "polkit rule allows only start and stop" bash -c "grep -q '\"start\"' '$rule' && grep -q '\"stop\"' '$rule' && ! grep -q '\"restart\"' '$rule'"
