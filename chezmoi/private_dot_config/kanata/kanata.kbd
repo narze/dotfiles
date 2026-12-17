@@ -43,81 +43,14 @@
   process-unmapped-keys no
   ;; Layer changes happen on every SuperDuper use; skip the journal noise.
   log-layer-changes no
-  ;; Sunshine/Moonlight input arrives on this virtual keyboard. Do not grab it,
-  ;; so remote keys are not remapped a second time.
+  ;; Sunshine/Moonlight input arrives on this virtual keyboard. This kanata does
+  ;; not grab it, so clients without their own remapper (the tablet) send raw
+  ;; keys. kanata-remote.kbd grabs it while a Mac session runs. Also skip the
+  ;; output device of that second kanata, or this one would grab it.
   linux-dev-names-exclude (
     "libvirtualhid Keyboard"
+    "kanata-remote"
   )
 )
 
-;; Window (ms) within which all chord participants must be pressed. A short
-;; value keeps the chord responsive; it is also the worst-case delay of the
-;; first s/d/a/f keystroke typed after an idle pause.
-(defvar chord-timeout 50)
-
-(defalias
-  ;; Modifier keys double as symbol keys when tapped.
-  lshift (tap-hold-press 200 200 S-9 lsft)      ;; tap (   hold Shift
-  rshift (tap-hold-press 200 200 S-0 rsft)      ;; tap )   hold Shift
-  loption (tap-hold-press 200 200 - lalt)       ;; tap -   hold Alt
-  lcommand (tap-hold-press 200 200 S-- lmet)    ;; tap _   hold Super
-  capslock (tap-hold-press 200 200 esc lmet)    ;; tap Esc hold Super
-  rcommand bspc                                 ;; RCmd -> Backspace
-)
-
-(defoverrides
-  ;; ; <-> :  (physical P / Shift+P under Colemak-DH)
-  (p) (lsft p)
-  (lsft p) (p)
-  ;; ' <-> "  (physical ' / Shift+')
-  (') (lsft ')
-  (lsft ') (')
-)
-
-;; The whole keyboard is listed so that every key goes through the chord
-;; system. Keys outside defsrc bypass it and would be emitted immediately,
-;; which reorders them ahead of a still-pending chord key (typing "map" could
-;; come out as "mpa").
-(defsrc
-  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
-  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
-  caps a    s    d    f    g    h    j    k    l    ;    '    ret
-  lsft z    x    c    v    b    n    m    ,    .    /    ro   rsft
-  lctl lmet lalt           spc            ralt rmet rctl henkan katakanahiragana muhenkan
-)
-
-(deflayer base
-  _         _    _    _    _    _    _    _    _    _    _    _    _    _
-  _         _    _    _    _    _    _    _    _    _    _    _    _    ret
-  @capslock _    _    _    _    _    _    _    _    _    _    _    _
-  @lshift   _    _    _    _    _    _    _    _    _    _    rsft @rshift
-  _         @loption @lcommand _              _         @rcommand _    bspc bspc S--
-)
-
-(deflayermap (superduper)
-  h left
-  j down
-  k up
-  l right
-  f bspc
-  scln del
-  i C-pgup
-  o C-pgdn
-  a lalt
-  ;; The keyboard layout is Colemak-DH, so physical V types "d" and physical B
-  ;; types "v", while "b" lives on physical T. To keep the SuperDuper
-  ;; physical-key muscle memory (V=paste, B=tmux) we output the key that
-  ;; produces the right character under Colemak-DH.
-  c C-c
-  v C-b
-  b C-t
-  z C-z
-)
-
-(defchordsv2
-  (s d)     (layer-while-held superduper)                    $chord-timeout first-release ()
-  ;; Chords with a and f only activate outside SuperDuper, otherwise pressing
-  ;; a/f inside the layer would be swallowed waiting for these chords.
-  (a s d)   (multi (layer-while-held superduper) lalt)       $chord-timeout first-release (superduper)
-  (a s d f) (multi (layer-while-held superduper) lalt bspc)  $chord-timeout first-release (superduper)
-)
+(include kanata-common.kbd)

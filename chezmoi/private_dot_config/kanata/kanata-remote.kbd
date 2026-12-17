@@ -1,0 +1,27 @@
+;; Second kanata for keys that arrive from Moonlight through Sunshine.
+;;
+;; It grabs only Sunshine's virtual keyboard, so it runs next to kanata.kbd
+;; without touching the physical keyboards. The kanata-remote systemd unit is
+;; not enabled at boot: Sunshine starts it for the "Desktop" apps (the Mac,
+;; where Karabiner skips Moonlight) and stops it for "Desktop (raw keys)" (the
+;; tablet). See ~/.config/sunshine/apps.json and sunshine-kanata-remote.
+;;
+;; It uses the same key layout as kanata.kbd, so remote keys behave like keys
+;; from a keyboard plugged into this machine.
+
+(defcfg
+  ;; Same options as kanata.kbd.
+  concurrent-tap-hold yes
+  chords-v2-min-idle 200
+  process-unmapped-keys no
+  log-layer-changes no
+  ;; Grab only the keyboard Sunshine creates.
+  linux-dev-names-include ("libvirtualhid Keyboard")
+  ;; Sunshine creates that keyboard with the session, which starts after this
+  ;; unit. Wait for it instead of exiting.
+  linux-continue-if-no-devs-found yes
+  ;; kanata.kbd excludes this name, so the two kanatas do not grab each other.
+  linux-output-device-name "kanata-remote"
+)
+
+(include kanata-common.kbd)
