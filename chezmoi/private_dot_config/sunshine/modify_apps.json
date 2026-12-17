@@ -1,0 +1,32 @@
+#!/bin/sh
+# chezmoi modify script for ~/.config/sunshine/apps.json. Sunshine writes that
+# file itself (web UI), so only the entries below are managed:
+#   Desktop, Low Res Desktop  start kanata-remote (keys from the Mac go through kanata)
+#   Desktop (raw keys)        stops kanata-remote (the tablet sends raw keys)
+# Other apps (Steam Big Picture, ...) are left as they are. Running it again
+# changes nothing. Before Sunshine has created apps.json there is nothing to
+# modify, so it writes nothing.
+input=$(cat)
+if [ -z "$input" ]; then
+  exit 0
+fi
+if ! command -v jq >/dev/null 2>&1; then
+  echo "jq is not installed, leaving Sunshine apps.json as it is" >&2
+  printf '%s\n' "$input"
+  exit 0
+fi
+
+printf '%s' "$input" | jq '
+  def start: "sunshine-kanata-remote start";
+  def stop: "sunshine-kanata-remote stop";
+  # Replace our own earlier entry, keep every other prep command.
+  def with_prep($do; $undo): .["prep-cmd"] = (((.["prep-cmd"] // []) | map(select(.do != start and .do != stop))) + [{"do": $do, "undo": $undo}]);
+  .apps |= (
+    map(if .name == "Desktop" or .name == "Low Res Desktop" then with_prep(start; stop) else . end)
+    | if any(.[]; .name == "Desktop (raw keys)") then
+        map(if .name == "Desktop (raw keys)" then with_prep(stop; "") else . end)
+      else
+        . + [{"name": "Desktop (raw keys)", "image-path": "desktop.png"} | with_prep(stop; "")]
+      end
+  )
+'
