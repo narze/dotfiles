@@ -82,6 +82,8 @@ bin/lid-battery-suspend
 bin/quickshell-runtime-cleanup
 .config/systemd/user/quickshell-runtime-cleanup.*
 .config/kanata
+.config/sunshine
+.local/bin/sunshine-kanata-remote
 .config/hyprshell
 .config/zsh/config/00_omarchy.zsh
 {{ end }}
