@@ -26,12 +26,12 @@ jobs:
           # so CI does not run them.
           - os: ubuntu-latest
             tests: >-
-              abbr.zsh agent-mise-shims.sh ai-aligned-zsh.sh
+              abbr.zsh agent-history.sh agent-mise-shims.sh ai-aligned-zsh.sh
               quickshell-runtime-cleanup.sh skills-readme.sh telemetry-off.sh zsh-aliases.sh
               zsh-options.sh
           - os: macos-latest
             tests: >-
-              abbr.zsh agent-mise-shims.sh ai-aligned-zsh.sh
+              abbr.zsh agent-history.sh agent-mise-shims.sh ai-aligned-zsh.sh
               mise-bootstrap-darwin.sh omniwm-settings.sh skills-readme.sh telemetry-off.sh
               zsh-aliases.sh zsh-options.sh
     env:
@@ -84,7 +84,7 @@ jobs:
       MISE_GITHUB_TOKEN: ${{ github.token }}
       MISE_YES: "1"
       TESTS: >-
-        abbr.zsh agent-mise-shims.sh ai-aligned-zsh.sh arch-managed.sh
+        abbr.zsh agent-history.sh agent-mise-shims.sh ai-aligned-zsh.sh arch-managed.sh
         kanata-remote.sh quickshell-runtime-cleanup.sh telemetry-off.sh zsh-aliases.sh zsh-options.sh
     steps:
       # Install git before checkout, so that checkout makes a real git clone.

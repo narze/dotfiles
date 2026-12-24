@@ -1,6 +1,7 @@
 {
   "theme": "dark",
   "tui": "fullscreen",
+  "cleanupPeriodDays": 190,
   "permissions": {
     "deny": [
       "NotebookEdit",
