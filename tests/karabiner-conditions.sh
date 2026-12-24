@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Goku keeps only the last of several bare conditions in :rules, so
-# [:colemakdh :!remote-omarchy [...]] runs on every layout. Rules that need
+# [:colemakstd :!remote-omarchy [...]] runs on every layout. Rules that need
 # :!remote-omarchy and one more condition must use [:condi ...].
 # Run: tests/karabiner-conditions.sh [karabiner.edn]
 set -u
