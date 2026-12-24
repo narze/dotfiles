@@ -136,8 +136,7 @@ check "setup does not enable the unit" bash -c "! grep -q 'enable' '$tmp/root/ca
 for des in "Delete -> F19" \
   "ROption -> Option / Cmb+Tab (Colemak)" \
   "ROption -> Option / Delete (Filco)" \
-  "Swap Option / Command on certain devices" \
-  "Swap Cmd+V & Cmd+D (Colemak)"; do
+  "Swap Option / Command on certain devices"; do
   rule_text=$(awk -v d="{:des \"$des\"" 'index($0,d){p=1} p{print} p&&/\]\}$/{exit}' "$karabiner")
   check "Karabiner skips Moonlight: $des" grep -q ':!remote-omarchy' <<<"$rule_text"
 done

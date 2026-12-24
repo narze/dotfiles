@@ -34,28 +34,25 @@
                  {:vendor_id 2007} ; BLKM
                 ;;  {:vendor_id 13364 :product_id 608} ; Keychron K6 Pro
                  ]}
- :input-sources {:colemak {:input_source_id "org.sil.ukelele.keyboardlayout.com.colemak.dhm.colemakdhm" :language "en"}
-                 :colemakstd {:input_source_id "com.apple.keylayout.Colemak" :language "en"}
-                 :colemakdh {:input_source_id "io.github.colemakmods.keyboardlayout.colemakdh.colemakdhmatrix" :language "en"}}
-;;  :input-sources {:colemak {:input_source_id "org.sil.ukelele.keyboardlayout.colemakdh-ansi.colemakdhm*" :language "en"}}
+ :input-sources {:colemakstd {:input_source_id "com.apple.keylayout.Colemak" :language "en"}}
  :main [
         ; Non QMK Rules (Avoid modifier keys collide with QMK keebs)
         {:des "Cmd -> Cmd / Underscore" :rules [[:condi :!qmk :!remote-omarchy] [:##left_command :left_command nil {:alone :!Shyphen}]]}
         {:des "Delete -> F19" :rules [[:condi :!qmk :!lily-58-zmk :!remote-omarchy] [:##delete_or_backspace [:f19]]]}
-        {:des "ROption -> Option / Cmb+Tab (Colemak)" :rules [:colemak :colemakdh :!qmk :!filco-bt :!remote-omarchy [:##right_option :right_option nil {:held :right_option :alone :!Ctab}]]}
-        {:des "ROption -> Option / Delete (Filco)" :rules [:colemak :colemakdh :filco-bt :!remote-omarchy [:##right_option :right_option nil {:held :right_option :alone :delete_or_backspace}]]}
+        {:des "ROption -> Option / Cmb+Tab (Colemak)" :rules [[:condi :!filco-bt :!remote-omarchy] [:##right_option :right_option nil {:held :right_option :alone :!Ctab}]]}
+        {:des "ROption -> Option / Delete (Filco)" :rules [[:condi :filco-bt :!remote-omarchy] [:##right_option :right_option nil {:held :right_option :alone :delete_or_backspace}]]}
 
         ; Swap Quotes with Ctrl-Option-Command + '
         {:des "Disable Swap Quote" :rules [:!disable-swap-quote [:!CTOquote [{:set ["disable-swap-quote" 1]} [:beep]]]]}
         {:des "Enable Swap Quote" :rules [:disable-swap-quote [:!CTOquote [{:set ["disable-swap-quote" 0]} [:beep2]]]]}
-        {:des "Disable swapping quote" :rules [:colemak :colemakdh :colemakstd :disable-swap-quote [:##quote :quote]]}
-        {:des "' <-> \" (Colemak)" :rules [:colemak :colemakdh :colemakstd [:quote :!Squote :!remote-omarchy] [:!Squote :quote :!remote-omarchy]]}
+        {:des "Disable swapping quote" :rules [:disable-swap-quote [:##quote :quote]]}
+        {:des "' <-> \" (Colemak)" :rules [:colemakstd [:quote :!Squote :!remote-omarchy] [:!Squote :quote :!remote-omarchy]]}
 
         ; Esc -> Grave on Keychron
         {:des "Esc -> Grave" :rules [:keychron-k12 [:##escape :grave_accent_and_tilde]]}
 
         ; General
-        {:des "; <-> : (Colemak)" :rules [:colemak :colemakdh :colemakstd [:p :!Sp :!remote-omarchy] [:!Sp :p :!remote-omarchy]]}
+        {:des "; <-> : (Colemak)" :rules [:colemakstd [:p :!Sp :!remote-omarchy] [:!Sp :p :!remote-omarchy]]}
 
         {:des "Swap Option / Command on certain devices" :rules [
                                                                  [:##left_command :left_option [:filco-bt :!remote-omarchy]]
@@ -80,9 +77,6 @@
         {:des "Physical ⌘+B -> Colemak ⌘+D (Physical G)" :rules [[:condi :colemakstd :!superduper-mode :!remote-omarchy] [:!Cb :!Cg]]}
         {:des "Physical ⌘+G -> Colemak ⌘+G (Physical T)" :rules [[:condi :colemakstd :!superduper-mode :!remote-omarchy] [:!Cg :!Ct]]}
         {:des "Physical ⌘+T -> Colemak ⌘+B (Physical B)" :rules [[:condi :colemakstd :!superduper-mode :!remote-omarchy] [:!Ct :!Cb]]}
-
-        ; Swap ⌘+V & ⌘+D for Colemak (Not works with apps which auto-paste like Paste.app / WisprFlow)
-        {:des "Swap Cmd+V & Cmd+D (Colemak)" :rules [:colemak :colemakdh :!remote-omarchy [:!Cv :!Cb] [:!Cb :!Cv]]}
 
         ; Delete mode with F+J
         ; {:des "Delete <- F+J" :rules [[{:sim [:f :j]
@@ -118,42 +112,9 @@
         {:des "SuperDuper O -> Next Tab" :rules [:superduper-mode [:##o :!CSclose_bracket]]}
         {:des "SuperDuper A -> Option" :rules [:superduper-mode [:##a :left_option]]}
         {:des "SuperDuper C -> Copy" :rules [:superduper-mode [:##c :!Cc]]}
-        {:des "SuperDuper V -> Paste (Colemak)" :rules [[:condi :superduper-mode :colemakdh] [:##v :!Cb]]}
-        {:des "SuperDuper V -> Paste" :rules [[:condi :superduper-mode :!colemakdh] [:##v :!Cv]]}
+        {:des "SuperDuper V -> Paste" :rules [:superduper-mode [:##v :!Cv]]}
         {:des "SuperDuper B -> Ctrl+B (Tmux prefix)" :rules [:superduper-mode [:##b :!Tb]]}
         {:des "SuperDuper Z -> Undo" :rules [:superduper-mode [:##z :!Cz]]}
-
-        ; Colemak Mod-DH(m) in standard Colemak
-        ; Commenting this out since I've done changing the layout
-        ; {:des "Disable Mod-DHm" :rules [:!disable-mod-dh [:!CTOq [{:set ["disable-mod-dh" 1]} [:beep]]]]}
-        ; {:des "Enable Mod-DHm" :rules [:disable-mod-dh [:!CTOq [{:set ["disable-mod-dh" 0]} [:beep2]]]]}
-        ; {:des "Colemak Mod-DHm Disabled passthrough" :rules [:colemak :disable-mod-dh
-        ;                                                              [:##t :t]
-        ;                                                              [:##g :g]
-        ;                                                              [:##v :v]
-        ;                                                              [:##b :b]
-        ;                                                              [:##h :h]
-        ;                                                              [:##m :m]
-        ;                                                              ]}
-        ; {:des "Colemak Mod-DHm SuperDuper passthrough" :rules [:colemak :superduper-mode
-        ;                                                               [:##t :t]
-        ;                                                               [:##g :g]
-        ;                                                               [:##v :v]
-        ;                                                               [:##b :b]
-        ;                                                               [:##h :h]
-        ;                                                               [:##m :m]
-        ;                                                               ]}
-
-        ; {:des "Colemak Mod-DHm" :rules [:colemak
-        ;                                         [:##t :b] ; G -> B
-        ;                                         [:##g :t] ; D -> G
-        ;                                         [:!Cv :!Cv] ; Keep Cmd + V
-        ;                                         [:##v :g] ; V -> D
-        ;                                         [:!Cb :!Cg] ; Cmd+B -> Cmd+D
-        ;                                         [:##b :v] ; B -> V
-        ;                                         [:##h :m] ; H -> M
-        ;                                         [:##m :h] ; M -> H
-        ;                                         ]}
 
         ; H for Hyper
         ; {:des "H for Hyper" :rules [:h-mode
