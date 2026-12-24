@@ -42,8 +42,8 @@
         ; Non QMK Rules (Avoid modifier keys collide with QMK keebs)
         {:des "Cmd -> Cmd / Underscore" :rules [[:condi :!qmk :!remote-omarchy] [:##left_command :left_command nil {:alone :!Shyphen}]]}
         {:des "Delete -> F19" :rules [[:condi :!qmk :!lily-58-zmk :!remote-omarchy] [:##delete_or_backspace [:f19]]]}
-        {:des "ROption -> Option / Cmb+Tab (Colemak)" :rules [:colemak :colemakdh :!qmk :!filco-bt :!remote-omarchy [:##right_option :right_option nil {:held :right_option :alone :!Ctab}]]}
-        {:des "ROption -> Option / Delete (Filco)" :rules [:colemak :colemakdh :filco-bt :!remote-omarchy [:##right_option :right_option nil {:held :right_option :alone :delete_or_backspace}]]}
+        {:des "ROption -> Option / Cmb+Tab (Colemak)" :rules [[:condi :!filco-bt :!remote-omarchy] [:##right_option :right_option nil {:held :right_option :alone :!Ctab}]]}
+        {:des "ROption -> Option / Delete (Filco)" :rules [[:condi :filco-bt :!remote-omarchy] [:##right_option :right_option nil {:held :right_option :alone :delete_or_backspace}]]}
 
         ; Swap Quotes with Ctrl-Option-Command + '
         {:des "Disable Swap Quote" :rules [:!disable-swap-quote [:!CTOquote [{:set ["disable-swap-quote" 1]} [:beep]]]]}
@@ -82,7 +82,7 @@
         {:des "Physical ⌘+T -> Colemak ⌘+B (Physical B)" :rules [[:condi :colemakstd :!superduper-mode :!remote-omarchy] [:!Ct :!Cb]]}
 
         ; Swap ⌘+V & ⌘+D for Colemak (Not works with apps which auto-paste like Paste.app / WisprFlow)
-        {:des "Swap Cmd+V & Cmd+D (Colemak)" :rules [:colemak :colemakdh :!remote-omarchy [:!Cv :!Cb] [:!Cb :!Cv]]}
+        {:des "Swap Cmd+V & Cmd+D (Colemak)" :rules [[:condi :colemakdh :!remote-omarchy] [:!Cv :!Cb] [:!Cb :!Cv]]}
 
         ; Delete mode with F+J
         ; {:des "Delete <- F+J" :rules [[{:sim [:f :j]
