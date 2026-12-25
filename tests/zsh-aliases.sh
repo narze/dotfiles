@@ -24,4 +24,8 @@ eq "aliases at the end of 00_aliases.zsh are defined" "$(load 'alias kx')" "kx='
 eq "gcam is the 00_aliases.zsh function, not the Omarchy alias" \
   "$(load 'whence -w gcam')" "gcam: function"
 
+# Intel Homebrew (/usr/local) is not used on any Mac now.
+eq "shell config does not use the Intel Homebrew" \
+  "$(grep -rnE 'brewx|/usr/local/bin/brew|_brew in /usr/local' chezmoi/dot_zshrc chezmoi/private_dot_config/zsh chezmoi/private_dot_config/fish)" ""
+
 exit $fail

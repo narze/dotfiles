@@ -109,21 +109,19 @@ alias ls="${aliases[ls]:-ls} -A"
 setopt glob_dots     # no special treatment for file names with a leading dot
 setopt no_auto_menu  # require an extra TAB press to open the completion menu
 
-# x86 brew bin (3rd), arm64 brew (2nd)
+# Homebrew (2nd)
 # `.zshenv` already ran `brew shellenv`, but in a login shell path_helper
 # (/etc/zprofile) then moves the brew paths behind the system paths. Put them
 # in front again without a new `brew shellenv` (~20 ms each).
-for _brew in /usr/local /opt/homebrew; do
-  [[ -x $_brew/bin/brew ]] || continue
+if [[ -x /opt/homebrew/bin/brew ]]; then
   if [[ -n $HOMEBREW_PREFIX ]]; then
-    path=($_brew/bin $_brew/sbin $path)
-    fpath=($_brew/share/zsh/site-functions $fpath)
-    export INFOPATH="$_brew/share/info:${INFOPATH:-}"
+    path=(/opt/homebrew/bin /opt/homebrew/sbin $path)
+    fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
+    export INFOPATH="/opt/homebrew/share/info:${INFOPATH:-}"
   else
-    eval "$($_brew/bin/brew shellenv)"
+    eval "$(/opt/homebrew/bin/brew shellenv)"
   fi
-done
-unset _brew
+fi
 
 # user brew (1st)
 if [ -f ~/homebrew/bin/brew ]; then
