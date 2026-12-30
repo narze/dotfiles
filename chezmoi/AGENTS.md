@@ -24,3 +24,12 @@
 - When fixing bugs, first reproduce the bug in an E2E setting as close as possible to how a user would encounter it, so you're fixing the real problem, not a symptom
 - Fix any clearly broken thing you notice along the way - UI glitches, lint errors, failing or flaky tests - even if unrelated to your current task; during E2E testing be especially picky about pixel-perfect UI
 - Always open a pull request once your changes are pushed, so CI can run on GitHub - skip only if explicitly told not to
+
+## Brain vault
+
+The user's personal knowledge vault is in `~/Documents/brain`. Skip this section on a machine without that directory. The `obsidian` CLI needs Obsidian to be running.
+
+- Before a task, look for related research, decisions or solved problems when they can help: `obsidian search query="topic" vault="brain"`
+- Read a note: `obsidian read file="note-name" vault="brain"`. Read the context of a project: `obsidian read path="Projects/project-name/_overview.md" vault="brain"`. Read today's note: `obsidian daily:read vault="brain"`
+- When you learn something notable (a decision and its reason, a solved problem, a new tool or pattern), capture it in 1-3 lines: `obsidian daily:append vault="brain" content="- [project-name] what was learned"`. Do not use `append file="daily"`, because it writes to the wrong file
+- Capture a new idea in the inbox: `obsidian append vault="brain" path="inbox.md" content="- idea keyword"`

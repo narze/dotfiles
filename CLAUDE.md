@@ -100,6 +100,7 @@ Before you commit a change to the test rules in `chezmoi/AGENTS.md`, run `evals/
 
 | File | Purpose |
 |------|---------|
+| `chezmoi/AGENTS.md` | Global agent instructions, installed as `~/AGENTS.md`. Claude Code, Codex and OpenCode link to it |
 | `chezmoi/.chezmoi.yaml.tmpl` | Template variables and Debian profile prompt |
 | `chezmoi/.chezmoiignore` | Conditional per-OS file exclusions |
 | `chezmoi/.chezmoiexternal.toml` | External downloads (plugins, configs) |

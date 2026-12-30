@@ -6,7 +6,7 @@ of each git ref (or WORKTREE), and checks the files that the agent leaves.
 Uses paid model calls, so CI does not run it.
 Run: evals/test-rule.py --refs 2a5f3ca,WORKTREE --runs 3 --out /tmp/results
 """
-import argparse, collections, concurrent.futures as cf, json, pathlib, subprocess, tempfile
+import argparse, collections, concurrent.futures as cf, json, pathlib, re, subprocess, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -70,9 +70,15 @@ def sh(cmd, cwd):
 
 def rules(ref):
     if ref == "WORKTREE":
-        return (ROOT / "chezmoi/AGENTS.md").read_text()
-    return subprocess.run(["git", "show", f"{ref}:chezmoi/AGENTS.md"], cwd=ROOT,
-                          capture_output=True, text=True, check=True).stdout
+        text = (ROOT / "chezmoi/AGENTS.md").read_text()
+    else:
+        text = subprocess.run(["git", "show", f"{ref}:chezmoi/AGENTS.md"], cwd=ROOT,
+                              capture_output=True, text=True, check=True).stdout
+    # Agents in an eval must not write to the user's real vault.
+    text = re.sub(r"(?ms)^## Brain vault\n.*?(?=^## |\Z)", "", text)
+    if "obsidian" in text:
+        raise SystemExit(f"{ref}: remove the vault instructions before the eval runs")
+    return text
 
 
 def run(ref, text, case, i, args):
