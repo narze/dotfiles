@@ -94,6 +94,8 @@ Tests are scripts in `tests/`. Run one directly, for example `tests/abbr.zsh`. C
 
 Add a test only for a script or for shell logic, such as a `modify_` script. For a change to a config value, use `chezmoi diff` and the tool's own validate command instead.
 
+Before you commit a change to the test rules in `chezmoi/AGENTS.md`, run `evals/test-rule.py --refs master,WORKTREE --out <dir>`. It compares agent behavior with the old and new rules, and uses paid model calls (about $3).
+
 ## Key Files
 
 | File | Purpose |
