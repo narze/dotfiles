@@ -11,7 +11,8 @@
 - Never use em dash "—" - use plain dash "-" instead
 - Always answer in English, even if prompted in Thai - write in ASD-STE100 Simplified Technical English
 - Commit often & prefer small commits
-- Write tests first (Test First) - write or update the tests before the implementation
+- Write the test first for behavior that can break: logic, parsing, scripts with branches, and fixes for bugs in code. Extend an existing test before you add a new test file, and keep only the cases that find different failures
+- Do not add tests for configuration files, static values, docs, or removed code, or tests that only search source files for text. Check these changes one time with the real tool (its validate command, a dry run, or a reload) and report the result
 - Weigh quality, simplicity, robustness, scalability, and long-term maintainability over development cost
 - Prefer battle-tested libraries & frameworks over custom or bare-metal solutions
 - Make minimal changes - do not touch or refactor unrelated code
