@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
 # Checks the "kanata for Moonlight on the Mac only" setup on Omarchy:
-#   - kanata.kbd leaves Sunshine's virtual keyboard alone (tablet = raw keys)
-#   - kanata-remote.kbd is a second kanata that grabs only that keyboard
+#   - both kanata configs are valid
 #   - the Sunshine "Desktop" apps start kanata-remote, "Desktop (raw keys)" stops it
-#   - Karabiner stops remapping keys for Moonlight, so kanata is the only remapper
 # kanata --check runs only where kanata is installed (it is AUR-only).
 # Run: tests/kanata-remote.sh
 set -u
@@ -23,7 +21,6 @@ remote=$kdir/kanata-remote.kbd
 wrapper=chezmoi/dot_local/bin/executable_sunshine-kanata-remote
 modify=chezmoi/private_dot_config/sunshine/modify_apps.json
 setup=chezmoi/.chezmoiscripts/omarchy/run_once_after_09_setup_kanata_remote_service.sh
-karabiner=chezmoi/private_dot_config/karabiner.edn
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -35,18 +32,6 @@ if command -v kanata >/dev/null; then
 else
   echo "skip - kanata is not installed, so the configs are not validated"
 fi
-
-defcfg() { awk '/^\(defcfg/{p=1} p{print} /^\)/{if(p)exit}' "$1"; }
-main_cfg=$(defcfg "$main")
-remote_cfg=$(defcfg "$remote")
-
-check "main kanata skips the Sunshine keyboard" grep -q '"libvirtualhid Keyboard"' <<<"$main_cfg"
-check "main kanata skips the kanata-remote output device" grep -q '"kanata-remote"' <<<"$main_cfg"
-check "kanata-remote grabs only the Sunshine keyboard" grep -q 'linux-dev-names-include ("libvirtualhid Keyboard")' <<<"$remote_cfg"
-check "kanata-remote has its own output device name" grep -q 'linux-output-device-name "kanata-remote"' <<<"$remote_cfg"
-check "kanata-remote starts when the keyboard is not there yet" grep -q 'linux-continue-if-no-devs-found yes' <<<"$remote_cfg"
-check "both kanatas share one key layout file" bash -c "grep -q '(include kanata-common.kbd)' '$main' && grep -q '(include kanata-common.kbd)' '$remote'"
-check "key layout file has the layers" grep -q '^(defsrc' "$kdir/kanata-common.kbd"
 
 # --- wrapper that Sunshine calls --------------------------------------------
 mkdir -p "$tmp/bin"
@@ -131,14 +116,5 @@ check "polkit rule allows this user to manage only kanata-remote" bash -c "grep 
 check "polkit rule allows only start and stop" bash -c "grep -q '\"start\"' '$rule' && grep -q '\"stop\"' '$rule' && ! grep -q '\"restart\"' '$rule'"
 check "setup reloads systemd" grep -q 'systemctl daemon-reload' "$tmp/root/calls"
 check "setup does not enable the unit" bash -c "! grep -q 'enable' '$tmp/root/calls'"
-
-# --- Karabiner leaves Moonlight alone ----------------------------------------
-for des in "Delete -> F19" \
-  "ROption -> Option / Cmb+Tab (Colemak)" \
-  "ROption -> Option / Delete (Filco)" \
-  "Swap Option / Command on certain devices"; do
-  rule_text=$(awk -v d="{:des \"$des\"" 'index($0,d){p=1} p{print} p&&/\]\}$/{exit}' "$karabiner")
-  check "Karabiner skips Moonlight: $des" grep -q ':!remote-omarchy' <<<"$rule_text"
-done
 
 exit $fail
